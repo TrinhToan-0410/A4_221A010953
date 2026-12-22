@@ -40,6 +40,9 @@ public class FunctionalTest {
                 onView(withId(R.id.tvBmi)).check(matches(withText("BMI = 20.8")));
                 onView(withId(R.id.tvPhanLoai)).check(matches(withText("Bình thường")));
             }
+            scenario.recreate();
+            onView(withId(R.id.tvBmi)).check(matches(withText("BMI = 20.8")));
+            onView(withId(R.id.tvPhanLoai)).check(matches(withText("Bình thường")));
             onView(withId(R.id.edtCanNang)).perform(scrollTo(), replaceText("0"), closeSoftKeyboard());
             onView(withId(R.id.btnTinhBmi)).perform(scrollTo(), click());
             onView(withId(R.id.tvBmi)).check(matches(withText("")));

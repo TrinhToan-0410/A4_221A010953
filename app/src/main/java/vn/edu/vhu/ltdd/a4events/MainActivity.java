@@ -50,6 +50,9 @@ public class MainActivity extends AppCompatActivity {
             ArrayList<String> saved = savedInstanceState.getStringArrayList("lichSu");
             if (saved != null) lichSu.addAll(saved);
             tvKetQua.setText(savedInstanceState.getCharSequence("ketQua", getText(R.string.result_placeholder)));
+            tvBmi.setText(savedInstanceState.getCharSequence("bmi", ""));
+            tvPhanLoai.setText(savedInstanceState.getCharSequence("phanLoai", ""));
+            tvPhanLoai.setTextColor(savedInstanceState.getInt("mauBmi", tvPhanLoai.getCurrentTextColor()));
         }
         hienLichSu();
  
@@ -216,6 +219,9 @@ public class MainActivity extends AppCompatActivity {
     @Override protected void onSaveInstanceState(Bundle out) {
         out.putStringArrayList("lichSu", new ArrayList<>(lichSu));
         out.putCharSequence("ketQua", tvKetQua.getText());
+        out.putCharSequence("bmi", tvBmi.getText());
+        out.putCharSequence("phanLoai", tvPhanLoai.getText());
+        out.putInt("mauBmi", tvPhanLoai.getCurrentTextColor());
         super.onSaveInstanceState(out);
     }
 }
